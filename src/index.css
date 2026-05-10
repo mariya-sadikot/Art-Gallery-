@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Poppins", sans-serif;
+  
+  --color-gold: #D4AF37;
+  --color-ivory: #FAF7F0;
+  --color-charcoal: #1F1F1F;
+
+  --shadow-gold: 0 10px 40px -10px rgba(212, 175, 55, 0.15);
+  --shadow-premium: 0 20px 50px -12px rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-white text-charcoal font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer utilities {
+  .tracking-extrawide {
+    letter-spacing: 0.4em;
+  }
+
+  .tracking-premium {
+    letter-spacing: 0.2em;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #fbf2c0 0%, #d4af37 50%, #fbf2c0 100%);
+  }
+
+  .premium-card {
+    @apply bg-white border border-ivory/50 rounded-none shadow-premium transition-all duration-500 hover:shadow-gold hover:border-gold/20;
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(var(--color-gold) 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
